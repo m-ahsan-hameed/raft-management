@@ -4,7 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "client": "node client.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:crash": "node --test test/crash.test.js",
+    "demo": "node scripts/demo.js"
   },
   "keywords": [],
   "author": "",
