@@ -502,15 +502,15 @@ Verdict logic lives in pure functions in `derive.py` with unit tests for each st
 
 ### Acceptance criteria
 
-1. Backend source files are untouched for P0; the frontend calls only `GET /status` and `POST /kv/{get,set,delete}` plus optional read-only disk reads.
-2. Works with the normal three-node local cluster from the repo README and with 0/1/2/3 nodes running; no uncaught exceptions on unreachable nodes or malformed responses.
-3. Auto-route behavior matches `client.js` semantics, verified by tests: 409 leader-hint redirect, one requestId reused across retries, no retry on 400, bounded overall deadline, raw probe never retries.
-4. `/status` polling is concurrent, non-overlapping, pausable, and keeps forms unaffected; history gaps are displayed truthfully.
-5. Persistence inspector never writes/deletes files and fails soft on missing/corrupt/unreadable paths.
-6. Unit tests cover verdict branches, derived metrics, event detection, JSON validation, HTTP clients, and persistence parsing; chart smoke tests render headlessly with `Agg`; fixture rendering produces the design sheet.
-7. Manual end-to-end checks: healthy cluster, follower 409 probe, leader kill + failover + retry trace, no-quorum 503 with leader still reporting leader, duplicate requestId replay, node restart/catch-up, full-cluster restart and KV restoration, corrupt-state/unreachable disk path.
-8. Every chart has title, context/time window, legend/direct labels, empty/offline state, and non-color cues; live vs paused vs preview badges are always truthful.
-9. Sidebar/footer includes local-only/no-auth notice; Scope panel lists all limitations; README documents run commands, env vars, and data handling.
+1. ✅ Backend source files are untouched for P0; the frontend calls only `GET /status` and `POST /kv/{get,set,delete}` plus optional read-only disk reads.
+2. ✅ Works with the normal three-node local cluster from the repo README and with 0/1/2/3 nodes running; no uncaught exceptions on unreachable nodes or malformed responses.
+3. ✅ Auto-route behavior matches `client.js` semantics, verified by tests: 409 leader-hint redirect, one requestId reused across retries, no retry on 400, bounded overall deadline, raw probe never retries.
+4. ✅ `/status` polling is concurrent, non-overlapping, pausable, and keeps forms unaffected; history gaps are displayed truthfully.
+5. ✅ Persistence inspector never writes/deletes files and fails soft on missing/corrupt/unreadable paths.
+6. ✅ Unit tests cover verdict branches, derived metrics, event detection, JSON validation, HTTP clients, and persistence parsing; chart smoke tests render headlessly with `Agg`; fixture rendering produces the design sheet.
+7. ⚠️ Manual end-to-end checks pending: healthy cluster, follower 409 probe, leader kill + failover + retry trace, no-quorum 503 with leader still reporting leader, duplicate requestId replay, node restart/catch-up, full-cluster restart and KV restoration, corrupt-state/unreachable disk path.
+8. ✅ Every chart has title, context/time window, legend/direct labels, empty/offline state, and non-color cues; live vs paused vs preview badges are always truthful.
+9. ✅ Sidebar/footer includes local-only/no-auth notice; Scope panel lists all limitations; README documents run commands, env vars, and data handling.
 
 ---
 
